@@ -1,0 +1,46 @@
+═══════════════════════════════════════════════════════════════
+         COMANDOS RÁPIDOS PARA PUSH NO GITHUB
+═══════════════════════════════════════════════════════════════
+
+📋 COPIE E COLE UM DOS BLOCOS ABAIXO NO SEU TERMINAL:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ OPÇÃO 1: Criar repo automaticamente (GitHub CLI)
+
+cd /workspaces/default/code/hamburgueria-do-bixiga-cardapio
+gh repo create hamburgueria-do-bixiga-cardapio --public --source=. --remote=origin --push
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ OPÇÃO 2: Conectar a repo existente
+
+Antes de executar, crie o repo manualmente em https://github.com/new
+Depois substitua SEU-USUARIO pelo seu usuário do GitHub:
+
+cd /workspaces/default/code/hamburgueria-do-bixiga-cardapio
+git remote add origin https://github.com/SEU-USUARIO/hamburgueria-do-bixiga-cardapio.git
+git push -u origin main
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 APÓS O PUSH, ATIVAR GITHUB PAGES:
+
+1. Vá em: https://github.com/SEU-USUARIO/hamburgueria-do-bixiga-cardapio/settings/pages
+2. Em "Source", selecione: Branch "main" / Folder "/ (root)"
+3. Clique em "Save"
+4. Aguarde 2-5 minutos
+5. Acesse: https://SEU-USUARIO.github.io/hamburgueria-do-bixiga-cardapio
+
+═══════════════════════════════════════════════════════════════
+
+✅ Arquivos prontos para envio:
+   - index.html
+   - style.css  
+   - script.js
+   - README.md
+   - PUBLICACAO.md
+   - GIT_COMMANDS.txt
+   - assets/ (com instruções para o logo)
+
+═══════════════════════════════════════════════════════════════

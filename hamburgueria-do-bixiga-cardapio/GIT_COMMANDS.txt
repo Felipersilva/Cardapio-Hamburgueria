@@ -1,0 +1,54 @@
+# COMANDOS GIT - Hamburgueria do Bixiga
+
+## Passo 1: Inicializar repositório local
+git init
+
+## Passo 2: Adicionar todos os arquivos
+git add .
+
+## Passo 3: Fazer primeiro commit
+git commit -m "Cardápio online Hamburgueria do Bixiga - Primeira versão"
+
+## Passo 4: Renomear branch para main
+git branch -M main
+
+## Passo 5: Criar repositório no GitHub
+# Acesse: https://github.com/new
+# Nome: hamburgueria-do-bixiga-cardapio
+# Descrição: Cardápio online da Hamburgueria do Bixiga
+# Público ou Privado (escolha)
+# NÃO marque "Initialize with README"
+# Clique em "Create repository"
+
+## Passo 6: Conectar ao repositório remoto
+# Substitua SEU-USUARIO pelo seu usuário do GitHub
+git remote add origin https://github.com/SEU-USUARIO/hamburgueria-do-bixiga-cardapio.git
+
+## Passo 7: Enviar para o GitHub
+git push -u origin main
+
+## Comandos úteis para o futuro:
+
+# Ver status do repositório
+git status
+
+# Adicionar alterações
+git add .
+
+# Fazer commit das alterações
+git commit -m "Descrição das mudanças"
+
+# Enviar alterações para o GitHub
+git push
+
+# Baixar alterações do GitHub
+git pull
+
+# Ver histórico de commits
+git log --oneline
+
+# Criar nova branch
+git checkout -b nome-da-branch
+
+# Voltar para branch main
+git checkout main

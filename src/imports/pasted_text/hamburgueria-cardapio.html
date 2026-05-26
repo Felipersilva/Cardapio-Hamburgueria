@@ -1,0 +1,187 @@
+Crie um site de uma única página para a “Hamburgueria do Bixiga”, funcionando como cardápio online moderno, responsivo e fácil de editar.
+
+Use como referência visual o logo anexado: estilo neon, fundo preto, linhas luminosas em vermelho, laranja/amarelo e verde. O site deve ter uma estética noturna, urbana, moderna e gastronômica, com aparência premium, visual de hamburgueria artesanal e efeitos sutis de glow.
+
+IMPORTANTE:
+- Criar em HTML, CSS e JavaScript simples.
+- O site precisa ser fácil de editar: deixe todos os itens do cardápio organizados em uma estrutura simples no código, preferencialmente em um array/objeto chamado menuData, onde seja fácil trocar nome, descrição e valores.
+- O layout deve ser mobile-first e 100% responsivo.
+- Criar botão funcional “Baixar cardápio em PDF”.
+- O botão pode usar window.print() com CSS específico para impressão/PDF.
+- Criar uma versão de impressão limpa, removendo efeitos, fundos pesados e deixando o cardápio legível.
+- Não criar várias páginas. Tudo deve ficar em uma única página.
+- Usar o logo anexado no topo.
+- Não alterar o nome da marca.
+
+ESTILO VISUAL:
+- Fundo principal preto profundo.
+- Cores principais inspiradas no logo:
+  - Preto: #050505
+  - Vermelho neon: #FF2A1F
+  - Laranja neon: #FF9F1C
+  - Amarelo/dourado: #FFC83D
+  - Verde neon: #39FF14
+  - Creme claro para textos: #FFF3CF
+- Criar efeitos de glow em botões, títulos e cards.
+- Criar ilustrações abstratas de fundo com linhas neon, círculos, formas de hambúrguer, estrelas, grids e pequenos detalhes luminosos.
+- Usar cards escuros com borda neon suave.
+- Usar hover nos itens do cardápio, com leve elevação e brilho.
+- Criar navegação fixa ou sticky com âncoras para as seções: Lanches, Veganos, Adicionais, Porções, Sobremesa, Bebidas, Cervejas e Contato.
+- Criar hero impactante com logo, título “Hamburgueria do Bixiga”, subtítulo e botões.
+- O botão principal deve ser “Ver cardápio”.
+- O botão secundário deve ser “Baixar cardápio em PDF”.
+
+ESTRUTURA DA PÁGINA:
+
+1. HERO
+- Logo centralizado.
+- Título: Hamburgueria do Bixiga
+- Subtítulo: Cardápio online com lanches, combos, opções veganas, porções, bebidas e sobremesas.
+- Botões:
+  - Ver cardápio
+  - Baixar cardápio em PDF
+- Mostrar informações rápidas:
+  - Instagram: @hambdobixiga
+  - Telefone: 11 91216-0250
+  - Endereço: Rua Francisca Miquelina, 79
+
+2. NAV STICKY
+Links:
+- Lanches
+- Veganos
+- Adicionais
+- Porções
+- Sobremesa
+- Bebidas
+- Cervejas
+- Contato
+
+3. SEÇÃO LANCHES
+Mostrar em cards bonitos com nome, descrição, preço do lanche e preço do combo.
+Inserir badge informando: “Combo: lanche + batata + refrigerante”.
+
+Itens:
+
+Pça da Bandeira — Março
+Descrição: Hambúrguer de linguiça toscana 110g, pão brioche, maionese da casa, queijo mussarela e vinagrete.
+Lanche: R$ 27,90
+Combo: R$ 39,90
+
+Bixiga — X Duplo
+Descrição: 2 carnes 110g, pão com gergelim, maionese da casa, queijo prato, alface, tomate e cebola roxa.
+Lanche: R$ 43,00
+Combo: R$ 55,00
+
+Bela Vista — X Bacovo
+Descrição: Carne 110g, pão australiano, maionese da casa, queijo prato, bacon, ovo frito, alface e tomate.
+Lanche: R$ 32,90
+Combo: R$ 45,90
+
+Genebra — X Salada
+Descrição: Carne 110g, pão brioche, maionese da casa, queijo cheddar cremoso, picles, alface, tomate e cebola roxa.
+Lanche: R$ 30,50
+Combo: R$ 42,50
+
+Francisca Miquelina — X Bacon
+Descrição: Carne 110g, pão brioche, maionese da casa, queijo prato, bacon, alface e tomate.
+Lanche: R$ 31,50
+Combo: R$ 43,50
+
+Rua Japurá — Cebola ao Shoyo
+Descrição: Carne 110g, pão australiano, maionese da casa, queijo cheddar, bacon e cebola ao molho shoyo.
+Lanche: R$ 36,99
+Combo: R$ 47,90
+
+Humaítá — Chicken Salada
+Descrição: Frango 110g, pão brioche, maionese da casa, queijo prato, alface, tomate, picles e cebola roxa.
+Lanche: R$ 29,90
+Combo: R$ 41,90
+
+Dog Itororó — X Bacon Salada
+Descrição: 2 salsichas, pão australiano, maionese da casa, batata palha, cheddar cremoso, bacon, alface e tomate.
+Lanche: R$ 25,90
+Combo: R$ 37,90
+
+4. SEÇÃO OPÇÕES VEGANAS
+Usar destaque verde neon e badge “Vegano”.
+
+Av. 9 de Julho — Jaca Salada
+Descrição: Hambúrguer de jaca 100g, pão vegano, maionese vegana, alface, tomate, cebola roxa e picles.
+Lanche: R$ 31,99
+Combo: R$ 43,90
+
+Rua Sto Antônio — Grão de Bico
+Descrição: Hambúrguer de grão-de-bico 100g, pão vegano, maionese vegana, alface, tomate e molho rosé.
+Lanche: R$ 30,99
+Combo: R$ 42,99
+
+Teatro Oficina — Taioba Empanada
+Descrição: Taioba empanada 110g, pão vegano, maionese vegana, alface e tomate.
+Lanche: R$ 34,50
+Combo: R$ 46,99
+
+5. SEÇÃO ADICIONAIS
+Mostrar em cards menores.
+
+Carne / Frango / Vegana — R$ 7,00
+Maionese alho / vegana — R$ 3,00
+Queijo / Ovo / Bacon — R$ 3,50
+
+6. SEÇÃO PORÇÕES
+
+Batata frita 200g — R$ 12,99
+Batata frita 200g + cheddar e bacon — R$ 17,99
+Mussarela empanada 200g — R$ 22,99
+Mini salgados fritos 12 un. — coxinha de frango / bolinho de queijo — R$ 17,50
+
+7. SEÇÃO SOBREMESA
+
+Sorvete cremoso 3 bolas
+Sabores: Morango, creme ou chocolate
+Preço: R$ 10,50
+
+8. SEÇÃO BEBIDAS
+
+Água com / sem gás — R$ 5,00
+Refrigerante 350ml — R$ 8,00
+KS 290ml — R$ 6,00
+Suco Del Valle — R$ 7,00
+
+9. SEÇÃO CERVEJAS
+Mostrar em tabela ou cards com duas colunas de preço: Long e 600ml.
+
+Original
+Long: R$ 9,90
+600ml: R$ 17,00
+
+Heineken
+Long: R$ 12,50
+600ml: R$ 20,50
+
+10. FOOTER / CONTATO
+Criar rodapé bonito com fundo vermelho escuro/preto, brilho laranja e informações:
+
+Instagram: @hambdobixiga
+Telefone: 11 91216-0250
+Endereço: Rua Francisca Miquelina, 79
+
+Adicionar CTA:
+“Peça agora seu lanche no Bixiga”
+
+REQUISITOS DE INTERAÇÃO:
+- Scroll suave.
+- Cards com hover.
+- Botão de PDF funcional.
+- Navegação por âncoras.
+- Layout responsivo.
+- Boa leitura no celular.
+- Na impressão/PDF, deixar o cardápio em fundo branco ou muito limpo, sem glow pesado, mantendo títulos, itens e preços bem organizados.
+
+REQUISITOS DE CÓDIGO:
+- Comentar no código onde editar os itens do cardápio.
+- Criar uma área clara no JavaScript chamada menuData para editar nomes, descrições e preços.
+- Renderizar os cards do cardápio automaticamente a partir do menuData.
+- Manter CSS organizado com variáveis de cor no :root.
+- Evitar bibliotecas pesadas.
+- Pode usar JavaScript puro.
+- Criar um resultado final bonito, moderno, editável e pronto para publicar.

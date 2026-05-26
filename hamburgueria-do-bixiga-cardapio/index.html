@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cardápio online da Hamburgueria do Bixiga - Os melhores hambúrgueres artesanais de São Paulo">
+    <title>Hamburgueria do Bixiga | Cardápio Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="adminBar" class="admin-bar hidden">
+        <div class="admin-container">
+            <span class="admin-badge">✏️ Modo Edição Ativo</span>
+            <div class="admin-actions">
+                <button onclick="saveMenuData()" class="admin-btn">💾 Salvar</button>
+                <button onclick="downloadPDF()" class="admin-btn">📄 Baixar PDF</button>
+                <button onclick="exportJSON()" class="admin-btn">📤 Exportar JSON</button>
+                <button onclick="document.getElementById('importFile').click()" class="admin-btn">📥 Importar JSON</button>
+                <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importJSON(event)">
+                <button onclick="resetMenuData()" class="admin-btn">🔄 Restaurar Original</button>
+                <button onclick="logout()" class="admin-btn logout">🚪 Sair</button>
+            </div>
+        </div>
+    </div>
+
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/logo_bixiga_fundo_transparente.png" alt="Hamburgueria do Bixiga" class="logo-img" onerror="this.style.display='none'">
+                <span class="logo-text">Bixiga Burger</span>
+            </div>
+
+            <ul class="nav-menu desktop-menu">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#lanches">Lanches</a></li>
+                <li><a href="#veganos">Veganos</a></li>
+                <li><a href="#adicionais">Adicionais</a></li>
+                <li><a href="#porcoes">Porções</a></li>
+                <li><a href="#sobremesa">Sobremesa</a></li>
+                <li><a href="#bebidas">Bebidas</a></li>
+                <li><a href="#cervejas">Cervejas</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li><button onclick="showLoginModal()" class="btn-edit-menu">Editar Cardápio</button></li>
+            </ul>
+
+            <button class="hamburger" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu">
+            <a href="#home" onclick="toggleMobileMenu()">Início</a>
+            <a href="#lanches" onclick="toggleMobileMenu()">Lanches</a>
+            <a href="#veganos" onclick="toggleMobileMenu()">Veganos</a>
+            <a href="#adicionais" onclick="toggleMobileMenu()">Adicionais</a>
+            <a href="#porcoes" onclick="toggleMobileMenu()">Porções</a>
+            <a href="#sobremesa" onclick="toggleMobileMenu()">Sobremesa</a>
+            <a href="#bebidas" onclick="toggleMobileMenu()">Bebidas</a>
+            <a href="#cervejas" onclick="toggleMobileMenu()">Cervejas</a>
+            <a href="#contato" onclick="toggleMobileMenu()">Contato</a>
+            <button onclick="showLoginModal(); toggleMobileMenu();" class="btn-edit-menu-mobile">Editar Cardápio</button>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <img src="assets/logo_bixiga_fundo_transparente.png" alt="Logo Hamburgueria do Bixiga" class="hero-logo" onerror="this.style.display='none'">
+            <h1 class="hero-title editable" data-field="heroTitle">Hamburgueria do Bixiga</h1>
+            <p class="hero-subtitle editable" data-field="heroSubtitle">Os melhores hambúrgueres artesanais de São Paulo</p>
+            <a href="#lanches" class="btn-primary editable" data-field="heroButton">Ver Cardápio</a>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <main id="menuContainer" class="menu-container">
+    </main>
+
+    <section id="contato" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">📍 Contato & Localização</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <h3>WhatsApp</h3>
+                    <p class="editable" data-field="contactPhone">(11) 98765-4321</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Instagram</h3>
+                    <p class="editable" data-field="contactInstagram">@hamburgueriadobixiga</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Endereço</h3>
+                    <p class="editable" data-field="contactAddress">Rua Treze de Maio, 123 - Bixiga, São Paulo - SP</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="editable" data-field="footerText">© 2026 Hamburgueria do Bixiga - Todos os direitos reservados</p>
+            <p class="footer-dev">Desenvolvido com ❤️ para os amantes de hambúrguer</p>
+        </div>
+    </footer>
+
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="hideLoginModal()">×</button>
+            <h2>🔐 Login Admin</h2>
+            <p class="modal-subtitle">Acesse o modo de edição do cardápio</p>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Usuário</label>
+                    <input type="text" id="username" placeholder="Digite o usuário" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" placeholder="Digite a senha" required>
+                </div>
+                <button type="submit" class="btn-primary">Entrar</button>
+                <p class="login-note">⚠️ Este login é apenas para protótipo/front-end. Para uso real em produção, usar autenticação segura com backend, Supabase ou Firebase.</p>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

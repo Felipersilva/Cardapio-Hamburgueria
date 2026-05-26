@@ -1,0 +1,189 @@
+Agora preciso evoluir o site do cardápio online da Hamburgueria do Bixiga criando uma tela de edição simples, para que qualquer pessoa consiga alterar textos, descrições e valores sem mexer no código.
+
+IMPORTANTE:
+Manter o site como uma única página em HTML, CSS e JavaScript.
+Não remover o visual atual neon, o logo, os cards, as texturas suaves, os ícones e o botão de baixar PDF.
+Apenas adicionar um modo de edição/admin simples e funcional.
+
+OBJETIVO:
+Criar um sistema onde eu consiga clicar nos textos, nomes dos produtos, descrições, preços e informações de contato para editar diretamente na tela.
+
+LOGIN / ADMIN:
+Criar um botão discreto no site chamado “Editar cardápio”.
+Esse botão pode ficar no canto inferior direito ou no menu.
+Ao clicar, abrir uma tela/modal de login.
+
+Login simples:
+Usuário: admin
+Senha: bixiga123
+
+Importante:
+Esse login pode ser apenas em JavaScript para protótipo no Figma Make.
+Adicionar comentário no código explicando que, para produção real, o ideal seria usar autenticação com backend, Supabase ou Firebase.
+
+Depois do login:
+Ativar o “Modo edição”.
+Mostrar uma barra fixa no topo com:
+- Modo edição ativado
+- Botão “Salvar alterações”
+- Botão “Sair do modo edição”
+- Botão “Restaurar cardápio original”
+- Botão “Exportar JSON”
+- Botão “Importar JSON”
+
+EDIÇÃO INLINE:
+Quando o modo edição estiver ativo:
+- Todos os títulos devem ficar editáveis.
+- Todos os nomes dos produtos devem ficar editáveis.
+- Todas as descrições devem ficar editáveis.
+- Todos os preços devem ficar editáveis.
+- Os textos do Hero devem ficar editáveis.
+- Instagram, telefone e endereço devem ficar editáveis.
+- Textos dos botões também podem ser editáveis.
+- Subtítulos das seções também devem ser editáveis.
+
+A edição deve funcionar de forma simples:
+- Ao passar o mouse em um texto editável, mostrar uma borda pontilhada neon suave.
+- Ao clicar, o texto vira um campo editável.
+- Para textos curtos, usar input.
+- Para descrições longas, usar textarea.
+- Ao sair do campo ou apertar Enter, salvar a alteração.
+- Para textarea, permitir quebra de linha e salvar ao sair do campo.
+- Mostrar um pequeno ícone de lápis nos campos editáveis.
+- Mostrar mensagem/toast: “Alteração salva”.
+
+DADOS EDITÁVEIS:
+Manter todos os dados dentro de um objeto JavaScript chamado menuData.
+
+O menuData precisa incluir:
+- Informações do Hero
+- Textos dos botões
+- Dados de contato
+- Categorias do cardápio
+- Ícones das categorias
+- Produtos
+- Nome do produto
+- Descrição
+- Preço do lanche
+- Preço do combo
+- Preço único, quando não tiver combo
+- Sabores, quando existir
+- Informações de bebidas e cervejas
+
+SALVAMENTO:
+As alterações devem ser salvas no localStorage do navegador.
+Quando o usuário atualizar a página, as alterações precisam continuar salvas.
+Criar uma função chamada saveMenuData().
+Criar uma função chamada loadMenuData().
+Criar uma função chamada resetMenuData().
+Criar uma função chamada renderMenu().
+
+BOTÃO SALVAR:
+O botão “Salvar alterações” deve:
+- Salvar o menuData atualizado no localStorage.
+- Mostrar toast de sucesso.
+- Atualizar o cardápio visual imediatamente.
+
+BOTÃO RESTAURAR:
+O botão “Restaurar cardápio original” deve:
+- Perguntar confirmação antes:
+  “Tem certeza que deseja restaurar o cardápio original? As alterações serão perdidas.”
+- Se confirmar, limpar o localStorage.
+- Restaurar o menuData inicial.
+- Renderizar o cardápio novamente.
+
+EXPORTAR JSON:
+Criar botão “Exportar JSON”.
+Ao clicar, baixar um arquivo chamado cardapio-bixiga.json com todos os dados atuais do cardápio.
+Esse arquivo deve servir como backup.
+
+IMPORTAR JSON:
+Criar botão “Importar JSON”.
+Ao clicar, abrir seletor de arquivo.
+Permitir importar um JSON exportado anteriormente.
+Depois de importar:
+- Atualizar o menuData.
+- Salvar no localStorage.
+- Re-renderizar o cardápio.
+- Mostrar toast: “Cardápio importado com sucesso.”
+
+ADICIONAR / REMOVER ITENS:
+No modo edição, cada seção deve ter um botão:
+“+ Adicionar item”
+
+Ao clicar:
+- Criar um novo item vazio dentro daquela seção.
+- Abrir edição do nome automaticamente.
+
+Cada card deve ter botões pequenos:
+- Editar
+- Duplicar
+- Remover
+
+Remover:
+- Pedir confirmação antes de apagar.
+
+Duplicar:
+- Duplicar o item dentro da mesma categoria.
+
+Também permitir editar os preços:
+- Lanche
+- Combo
+- Preço único
+- Long
+- 600ml
+
+CATEGORIAS:
+As categorias também devem ser editáveis.
+Permitir alterar:
+- Nome da categoria
+- Subtítulo da categoria
+- Ícone da categoria
+- Cor de destaque da categoria
+
+Não precisa criar novas categorias obrigatoriamente, mas se for simples, adicionar botão:
+“+ Nova categoria”.
+
+PDF:
+O botão “Baixar cardápio em PDF” deve sempre usar os dados atualizados.
+Ou seja:
+- Se eu editar preço, nome ou descrição, o PDF precisa sair com a versão editada.
+- Na impressão/PDF, esconder todos os botões de edição, login, barra admin, ícones de edição e elementos interativos.
+- O PDF deve mostrar apenas o cardápio limpo e organizado.
+
+EXPERIÊNCIA VISUAL DO MODO EDIÇÃO:
+Quando o modo edição estiver ativo:
+- Adicionar uma borda neon discreta nos elementos editáveis.
+- Usar cor laranja/amarelo para indicar campo editável.
+- Não poluir o layout.
+- Os botões de edição devem ser pequenos, modernos e discretos.
+- Usar ícones lineares simples: lápis, lixeira, duplicar, salvar, sair.
+- Manter o estilo neon do logo.
+
+RESPONSIVO:
+A tela de edição precisa funcionar bem no celular.
+No mobile:
+- A barra admin pode virar uma barra inferior fixa ou menu compacto.
+- Botões devem ser fáceis de clicar.
+- Campos de texto devem abrir confortavelmente.
+
+SEGURANÇA / OBSERVAÇÃO:
+Adicionar no código um comentário:
+“Este login é apenas para protótipo/front-end. Para uso real em produção, usar autenticação segura com backend, Supabase ou Firebase.”
+
+REQUISITOS DE CÓDIGO:
+- Usar JavaScript puro.
+- Não depender de bibliotecas pesadas.
+- Código organizado.
+- Criar comentários claros:
+  - onde editar usuário e senha;
+  - onde ficam os dados originais;
+  - onde funciona o localStorage;
+  - onde ficam as funções de edição;
+  - onde funciona o PDF.
+- Manter variáveis de cor no :root.
+- Manter a estrutura visual premium/neon.
+- Não alterar os textos e preços atuais, apenas torná-los editáveis.
+
+RESULTADO ESPERADO:
+Um cardápio online de uma página com visual neon premium da Hamburgueria do Bixiga, onde existe um botão “Editar cardápio”, login simples, modo edição, edição inline de todos os textos e valores, salvar automático no navegador, exportar/importar JSON, restaurar versão original e baixar PDF sempre com os dados atualizados.
