@@ -116,6 +116,181 @@ const globalStyles = `
   .nav-anchor { color:rgba(255,243,207,0.5);font-family:'Barlow',sans-serif;font-weight:600;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;padding:4px 2px;border-bottom:1px solid transparent;transition:color 0.2s,border-color 0.2s;white-space:nowrap; }
   .nav-anchor:hover { color:#FF9F1C;border-bottom-color:rgba(255,159,28,0.45); }
 
+  body.menu-open { overflow: hidden; touch-action: none; }
+
+  .mobile-menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+    background:
+      radial-gradient(circle at 50% -8%, rgba(255, 70, 30, 0.16), transparent 42%),
+      radial-gradient(circle at 80% 100%, rgba(255, 42, 31, 0.08), transparent 50%),
+      #050505;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: calc(env(safe-area-inset-top, 0px) + 28px) 28px calc(env(safe-area-inset-bottom, 0px) + 32px);
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(14px) scale(0.98);
+    transition:
+      opacity 300ms ease,
+      transform 300ms ease,
+      visibility 0ms linear 300ms;
+  }
+  .mobile-menu-overlay.mobile-menu-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 300ms ease,
+      transform 300ms ease,
+      visibility 0ms linear 0ms;
+  }
+  .mobile-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    margin-bottom: 8px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 159, 28, 0.22);
+    box-shadow: 0 1px 0 rgba(255, 42, 31, 0.12);
+  }
+  .mobile-menu-brand {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.14em;
+    color: #FF9F1C;
+    text-transform: uppercase;
+  }
+  .mobile-menu-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    min-height: 48px;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 243, 207, 0.15);
+    background: rgba(255, 255, 255, 0.04);
+    color: #FFF3CF;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .mobile-menu-close:hover,
+  .mobile-menu-close:active {
+    background: rgba(255, 159, 28, 0.12);
+    border-color: rgba(255, 159, 28, 0.45);
+    color: #FF9F1C;
+  }
+  .mobile-menu-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 0 24px;
+    min-height: 0;
+  }
+  .mobile-menu-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 320px;
+    gap: 28px;
+  }
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 10px 16px;
+    width: 100%;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.25rem, 5.5vw, 1.75rem);
+    line-height: 1.35;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    color: rgba(255, 243, 207, 0.72);
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease, text-shadow 0.2s ease;
+  }
+  .mobile-nav-link:hover,
+  .mobile-nav-link:active,
+  .mobile-nav-link:focus-visible {
+    color: #FFC83D;
+    border-bottom-color: rgba(255, 159, 28, 0.35);
+    text-shadow: 0 0 20px rgba(255, 159, 28, 0.25);
+  }
+  .mobile-menu-divider {
+    width: min(100%, 280px);
+    height: 1px;
+    margin: 20px auto;
+    background: linear-gradient(to right, transparent, rgba(255, 42, 31, 0.55), rgba(255, 159, 28, 0.55), transparent);
+    box-shadow: 0 0 12px rgba(255, 159, 28, 0.2);
+  }
+  .mobile-menu-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 159, 28, 0.35);
+    background: rgba(255, 159, 28, 0.08);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 159, 28, 0.9);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .mobile-menu-edit:hover,
+  .mobile-menu-edit:active {
+    background: rgba(255, 159, 28, 0.16);
+    border-color: rgba(255, 159, 28, 0.55);
+    color: #FF9F1C;
+  }
+  .mobile-menu-footer {
+    flex-shrink: 0;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 42, 31, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+  .mobile-menu-footer a,
+  .mobile-menu-footer span {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    color: rgba(255, 243, 207, 0.5);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .mobile-menu-footer a:hover { color: #FF9F1C; }
+
   .divider-section { height:1px;background:linear-gradient(to right,transparent,rgba(255,42,31,0.3),rgba(255,159,28,0.3),transparent); }
 
   .combo-banner {
@@ -350,30 +525,138 @@ function LoginModal({ onLogin, onClose }: { onLogin: (u: string, p: string) => v
 }
 
 function Nav({ onEditClick, editMode }: { onEditClick: () => void; editMode: boolean }) {
-  const [open, setOpen] = useState(false);
+  const { siteData } = useContext(EditCtx);
+  const { contact } = siteData;
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const closeMenu = () => setIsMenuOpen(false);
+  const openMenu = () => setIsMenuOpen(true);
+
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", isMenuOpen);
+    return () => document.body.classList.remove("menu-open");
+  }, [isMenuOpen]);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeMenu();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMenuOpen]);
+
+  const handleNavClick = (href: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    closeMenu();
+    window.setTimeout(() => {
+      document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 320);
+  };
+
+  const waDigits = contact.whatsapp.replace(/\D/g, "");
+
   return (
-    <nav className="no-print sticky top-0 z-50" style={{ background: "rgba(5,5,5,0.92)", backdropFilter: "blur(16px)", borderBottom: "1px solid rgba(255,42,31,0.18)" }}>
-      <div className="max-w-7xl mx-auto px-4 md:px-6">
-        <div className="hidden lg:flex items-center justify-between py-3 gap-4">
-          <div className="flex items-center gap-4 flex-wrap">{navLinks.map(l => <a key={l.href} href={l.href} className="nav-anchor">{l.label}</a>)}</div>
-          {!editMode && (
-            <button type="button" onClick={onEditClick} className="font-barlow font-semibold text-xs tracking-widest uppercase flex items-center gap-2 px-4 py-2 rounded-full" style={{ border: "1px solid rgba(255,159,28,0.35)", color: "rgba(255,159,28,0.85)" }}>
-              <Pencil size={12}/>Editar cardápio
+    <>
+      <nav
+        className="no-print sticky top-0 z-50"
+        style={{ background: "rgba(5,5,5,0.92)", backdropFilter: "blur(16px)", borderBottom: "1px solid rgba(255,42,31,0.18)" }}
+        aria-hidden={isMenuOpen}
+      >
+        <div className="max-w-7xl mx-auto px-4 md:px-6">
+          <div className="hidden lg:flex items-center justify-between py-3 gap-4">
+            <div className="flex items-center gap-4 flex-wrap">
+              {navLinks.map(l => (
+                <a key={l.href} href={l.href} className="nav-anchor">{l.label}</a>
+              ))}
+            </div>
+            {!editMode && (
+              <button
+                type="button"
+                onClick={onEditClick}
+                className="font-barlow font-semibold text-xs tracking-widest uppercase flex items-center gap-2 px-4 py-2 rounded-full"
+                style={{ border: "1px solid rgba(255,159,28,0.35)", color: "rgba(255,159,28,0.85)" }}
+              >
+                <Pencil size={12}/>Editar cardápio
+              </button>
+            )}
+          </div>
+
+          <div className="lg:hidden flex items-center justify-between py-3">
+            <span className="font-anton text-xs tracking-widest" style={{ color: C.orange }}>BIXIGA</span>
+            <button
+              type="button"
+              onClick={() => (isMenuOpen ? closeMenu() : openMenu())}
+              className="flex items-center justify-center"
+              style={{ color: C.cream, minWidth: 44, minHeight: 44 }}
+              aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={isMenuOpen}
+            >
+              {isMenuOpen ? <X size={26} strokeWidth={2}/> : <Menu size={26} strokeWidth={2}/>}
             </button>
+          </div>
+        </div>
+      </nav>
+
+      <div
+        className={`mobile-menu-overlay lg:hidden ${isMenuOpen ? "mobile-menu-open" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu de navegação"
+        aria-hidden={!isMenuOpen}
+      >
+        <header className="mobile-menu-header">
+          <span className="mobile-menu-brand">BIXIGA</span>
+          <button type="button" className="mobile-menu-close" onClick={closeMenu} aria-label="Fechar menu">
+            <X size={28} strokeWidth={2}/>
+          </button>
+        </header>
+
+        <div className="mobile-menu-body">
+          <nav className="mobile-menu-links" aria-label="Seções do cardápio">
+            {navLinks.map(l => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="mobile-nav-link"
+                onClick={handleNavClick(l.href)}
+              >
+                {l.label}
+              </a>
+            ))}
+          </nav>
+
+          {!editMode && (
+            <>
+              <div className="mobile-menu-divider" aria-hidden="true"/>
+              <button
+                type="button"
+                className="mobile-menu-edit"
+                onClick={() => { closeMenu(); onEditClick(); }}
+              >
+                <Pencil size={16}/>
+                Editar cardápio
+              </button>
+            </>
           )}
         </div>
-        <div className="lg:hidden flex items-center justify-between py-3">
-          <span className="font-anton text-xs tracking-widest" style={{ color: C.orange }}>BIXIGA</span>
-          <button type="button" onClick={() => setOpen(!open)} style={{ color: C.cream }} aria-label="Menu">{open ? <X size={22}/> : <Menu size={22}/>}</button>
-        </div>
-        {open && (
-          <div className="lg:hidden pb-4 flex flex-col gap-1">
-            {navLinks.map(l => <a key={l.href} href={l.href} className="nav-anchor py-2" onClick={() => setOpen(false)}>{l.label}</a>)}
-            {!editMode && <button type="button" onClick={() => { setOpen(false); onEditClick(); }} className="nav-anchor py-2 text-left flex items-center gap-2" style={{ color: C.orange }}><Pencil size={13}/>Editar cardápio</button>}
-          </div>
-        )}
+
+        <footer className="mobile-menu-footer">
+          <a href={`https://wa.me/55${waDigits}`} target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={15}/>
+            WhatsApp: {contact.whatsapp}
+          </a>
+          <a href={`https://instagram.com/${contact.instagram.replace("@", "")}`} target="_blank" rel="noopener noreferrer">
+            <Instagram size={15}/>
+            Instagram: {contact.instagram}
+          </a>
+          <span>
+            <MapPin size={15}/>
+            {contact.endereco}
+          </span>
+        </footer>
       </div>
-    </nav>
+    </>
   );
 }
 
