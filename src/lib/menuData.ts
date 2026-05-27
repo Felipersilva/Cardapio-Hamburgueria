@@ -73,7 +73,7 @@ export async function loadMenuData(): Promise<SiteData> {
 
 export function saveMenuData(data: SiteData, options?: { syncJson?: boolean }) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  if (options?.syncJson !== false) {
+  if (options?.syncJson === true) {
     syncMenuJsonFile(data);
   }
 }

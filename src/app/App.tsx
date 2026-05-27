@@ -873,11 +873,14 @@ export default function App() {
   }, []);
 
   const update = (updater: (prev: SiteData) => SiteData) => {
-    const syncJson = editMode;
+    // Capture editMode when the edit is initiated — not inside the setState updater.
+    // If we read editMode (or a ref updated on render) inside the updater, exiting edit
+    // mode before React flushes the queue would skip JSON sync for in-flight edits.
+    const shouldSyncJson = editMode;
     setSiteData(prev => {
       if (!prev) return prev;
       const next = updater(prev);
-      saveMenuData(next, { syncJson });
+      saveMenuData(next, { syncJson: shouldSyncJson });
       return next;
     });
   };
