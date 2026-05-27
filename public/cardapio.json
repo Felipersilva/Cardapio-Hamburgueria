@@ -1,152 +1,163 @@
 {
+  "institutional": {
+    "pagamento": "ACEITAMOS\nCARTÕES DE CRÉDITO\nDE DÉBITO E PIX",
+    "horarioTitulo": "HORÁRIO DE FUNCIONAMENTO",
+    "horario": "SEGUNDA A SÁBADO:\nDAS 15H ÀS 22H",
+    "comboTitulo": "TODOS OS HAMBÚRGUERES PODEM SER COMBOS.",
+    "comboDetalhe": "( 1 COCA + FRITAS ) ACRESCENTA + R$ 10,00",
+    "welcome": "Bem-vindo! Bom apetite!"
+  },
   "hero": {
-    "tagline": "Sabor de rua, brilho de neon e hambúrguer de verdade.",
     "btnPrimary": "Ver cardápio",
-    "btnSecondary": "Baixar cardápio em PDF",
     "footerCta": "Peça agora seu lanche no Bixiga"
   },
   "contact": {
-    "instagram": "@hambdobixiga",
-    "telefone": "11 91216-0250",
+    "instagram": "@hambixdixiga",
+    "telefone": "11 98572-9163",
+    "whatsapp": "11 98572-9163",
     "endereco": "Rua Francisca Miquelina, 79"
   },
   "categories": {
     "lanches": {
-      "title": "Lanches",
-      "subtitle": "Carnes artesanais, frango e cachorro-quente feitos com ingredientes selecionados",
-      "color": "red"
-    },
-    "veganos": {
-      "title": "Opções Veganas",
-      "subtitle": "Proteínas 100% vegetais, pão e maionese veganos — sem abrir mão do sabor",
-      "color": "green"
-    },
-    "adicionais": {
-      "title": "Adicionais",
+      "title": "HAMBÚRGUER ARTESANAL 115GR",
       "subtitle": "",
-      "color": "orange"
+      "color": "red"
     },
     "porcoes": {
-      "title": "Porções",
-      "subtitle": "Para compartilhar ou matar aquela fome extra",
+      "title": "PORÇÕES / APERITIVOS",
+      "subtitle": "",
       "color": "yellow"
     },
-    "sobremesas": {
-      "title": "Sobremesa",
+    "executivos": {
+      "title": "PRATOS EXECUTIVOS",
       "subtitle": "",
       "color": "orange"
     },
-    "bebidas": {
-      "title": "Bebidas",
-      "subtitle": "Refrescantes para acompanhar seu lanche",
+    "alacarte": {
+      "title": "PRATOS À LA CARTE",
+      "subtitle": "",
       "color": "red"
     },
-    "cervejas": {
-      "title": "Cervejas",
-      "subtitle": "Long neck e 600ml — para brindar com estilo",
-      "color": "yellow"
+    "bebidas": {
+      "title": "BEBIDAS GERAIS",
+      "subtitle": "",
+      "color": "orange"
     }
   },
   "lanches": [
     {
-      "name": "Pça da Bandeira — Março",
-      "description": "Hambúrguer de linguiça toscana 110g, pão brioche, maionese da casa, queijo mussarela e vinagrete.",
-      "preco": "R$ 27,90",
-      "combo": "R$ 39,90"
+      "name": "BIXIGA DUPLO",
+      "description": "2 hambúrgueres, fritas, queijo prato, alface, tomate, cebola roxa e maionese.",
+      "preco": "R$ 48,00"
     },
     {
-      "name": "Bixiga — X Duplo",
-      "description": "2 carnes 110g, pão com gergelim, maionese da casa, queijo prato, alface, tomate e cebola roxa.",
-      "preco": "R$ 43,00",
-      "combo": "R$ 55,00"
+      "name": "BELA VISTA",
+      "description": "Hambúrguer, mussarela, fritas, bacon, ovo frito, alface, tomate, cebola e maionese.",
+      "preco": "R$ 34,90"
     },
     {
-      "name": "Bela Vista — X Bacovo",
-      "description": "Carne 110g, pão australiano, maionese da casa, queijo prato, bacon, ovo frito, alface e tomate.",
-      "preco": "R$ 32,90",
-      "combo": "R$ 45,90"
+      "name": "GENEBRA",
+      "description": "Hambúrguer, cheddar, fritas, picles, tomate e alface.",
+      "preco": "R$ 33,90"
     },
     {
-      "name": "Genebra — X Salada",
-      "description": "Carne 110g, pão brioche, maionese da casa, queijo cheddar cremoso, picles, alface, tomate e cebola roxa.",
-      "preco": "R$ 30,50",
-      "combo": "R$ 42,50"
+      "name": "FRANCISCA MIQUELINA",
+      "description": "Hambúrguer, queijo, fritas, brioche, alface e maionese.",
+      "preco": "R$ 34,00"
     },
     {
-      "name": "Francisca Miquelina — X Bacon",
-      "description": "Carne 110g, pão brioche, maionese da casa, queijo prato, bacon, alface e tomate.",
-      "preco": "R$ 31,50",
-      "combo": "R$ 43,50"
+      "name": "JAPURÁ",
+      "description": "Hambúrguer, queijo, bacon, fritas, alface e molho shoyu.",
+      "preco": "R$ 39,00"
     },
     {
-      "name": "Rua Japurá — Cebola ao Shoyo",
-      "description": "Carne 110g, pão australiano, maionese da casa, queijo cheddar, bacon e cebola ao molho shoyo.",
-      "preco": "R$ 36,99",
-      "combo": "R$ 47,90"
+      "name": "HUMAITÁ",
+      "description": "Hambúrguer, queijo, fritas, bacon, alface e cebola.",
+      "preco": "R$ 33,90"
     },
     {
-      "name": "Humaítá — Chicken Salada",
-      "description": "Frango 110g, pão brioche, maionese da casa, queijo prato, alface, tomate, picles e cebola roxa.",
-      "preco": "R$ 29,90",
-      "combo": "R$ 41,90"
+      "name": "ITORORÓ",
+      "description": "Filé de frango, queijo, fritas, alface e cebola roxa.",
+      "preco": "R$ 29,90"
     },
     {
-      "name": "Dog Itororó — X Bacon Salada",
-      "description": "2 salsichas, pão australiano, maionese da casa, batata palha, cheddar cremoso, bacon, alface e tomate.",
-      "preco": "R$ 25,90",
-      "combo": "R$ 37,90"
+      "name": "STO ANTÔNIO",
+      "description": "Hambúrguer, legumes, pão gergelim, alface, tomate e cebola.",
+      "preco": "R$ 34,90"
+    },
+    {
+      "name": "PRAÇA DA BANDEIRA",
+      "description": "Hambúrguer, calabresa, mussarela, fritas, alface, vinagrete e maionese.",
+      "preco": "R$ 31,90"
+    },
+    {
+      "name": "PRAÇA DO CORREIO",
+      "description": "Bife, queijo, alface, maionese, cebola roxa e fritas.",
+      "preco": "R$ 39,90"
     }
-  ],
-  "veganos": [
-    {
-      "name": "Av. 9 de Julho — Jaca Salada",
-      "description": "Hambúrguer de jaca 100g, pão vegano, maionese vegana, alface, tomate, cebola roxa e picles.",
-      "preco": "R$ 31,99",
-      "combo": "R$ 43,90"
-    },
-    {
-      "name": "Rua Sto Antônio — Grão de Bico",
-      "description": "Hambúrguer de grão-de-bico 100g, pão vegano, maionese vegana, alface, tomate e molho rosé.",
-      "preco": "R$ 30,99",
-      "combo": "R$ 42,99"
-    },
-    {
-      "name": "Teatro Oficina — Taioba Empanada",
-      "description": "Taioba empanada 110g, pão vegano, maionese vegana, alface e tomate.",
-      "preco": "R$ 34,50",
-      "combo": "R$ 46,99"
-    }
-  ],
-  "adicionais": [
-    { "name": "Carne / Frango / Vegana", "description": "", "preco": "R$ 7,00" },
-    { "name": "Maionese alho / vegana", "description": "", "preco": "R$ 3,00" },
-    { "name": "Queijo / Ovo / Bacon", "description": "", "preco": "R$ 3,50" }
   ],
   "porcoes": [
-    { "name": "Batata frita 200g", "description": "", "preco": "R$ 12,99" },
-    { "name": "Batata frita 200g + cheddar e bacon", "description": "", "preco": "R$ 17,99" },
-    { "name": "Mussarela empanada 200g", "description": "", "preco": "R$ 22,99" },
     {
-      "name": "Mini salgados fritos 12 un.",
-      "description": "coxinha de frango / bolinho de queijo",
-      "preco": "R$ 17,50"
+      "name": "CARNE DE SOL",
+      "description": "Com mandioca ou fritas.",
+      "preco": "R$ 50,00"
+    },
+    {
+      "name": "FRANGO À PASSARINHO",
+      "description": "Com pão e molho da casa.",
+      "preco": "R$ 65,00"
+    },
+    {
+      "name": "PORÇÃO DE TORRESMO",
+      "description": "",
+      "preco": "R$ 45,00"
+    },
+    {
+      "name": "FRITAS MEIA PORÇÃO",
+      "description": "",
+      "preco": "R$ 18,00"
+    },
+    {
+      "name": "FRITAS PORÇÃO INTEIRA",
+      "description": "",
+      "preco": "R$ 38,00"
     }
   ],
-  "sobremesas": [
+  "executivos": [
     {
-      "name": "Sorvete cremoso 3 bolas",
-      "description": "Sabores: Morango, creme ou chocolate",
-      "preco": "R$ 10,50"
+      "name": "BIFE À CAVALO",
+      "description": "Com arroz, feijão e ovos.",
+      "preco": "R$ 32,00"
+    },
+    {
+      "name": "FILÉ DE FRANGO",
+      "description": "Com arroz, feijão e fritas.",
+      "preco": "R$ 28,00"
+    },
+    {
+      "name": "FILÉ DE PEIXE",
+      "description": "Com arroz e legumes.",
+      "preco": "R$ 29,00"
+    }
+  ],
+  "alacarte": [
+    {
+      "name": "CONTRA FILÉ P/ 1 PESSOA",
+      "description": "Com arroz, feijão e fritas.",
+      "preco": "R$ 53,00"
+    },
+    {
+      "name": "PICANHA P/ 1 PESSOA",
+      "description": "Com arroz, fritas, farofa e vinagrete.",
+      "preco": "R$ 65,00"
     }
   ],
   "bebidas": [
-    { "name": "Água com / sem gás", "description": "", "preco": "R$ 5,00" },
-    { "name": "Refrigerante 350ml", "description": "", "preco": "R$ 8,00" },
-    { "name": "KS 290ml", "description": "", "preco": "R$ 6,00" },
-    { "name": "Suco Del Valle", "description": "", "preco": "R$ 7,00" }
-  ],
-  "cervejas": [
-    { "name": "Original", "long": "R$ 9,90", "seiscentos": "R$ 17,00" },
-    { "name": "Heineken", "long": "R$ 12,50", "seiscentos": "R$ 20,50" }
+    { "name": "CERVEJAS" },
+    { "name": "REFRIGERANTES" },
+    { "name": "ÁGUA SEM GÁS" },
+    { "name": "ÁGUA COM GÁS" },
+    { "name": "SUCOS NATURAIS" },
+    { "name": "SUCO DELL VALLE" }
   ]
 }
