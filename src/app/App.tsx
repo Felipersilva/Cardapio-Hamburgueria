@@ -9,6 +9,18 @@ import { useState, useEffect, useRef, ReactNode, createContext, useContext } fro
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
 import logo from "@/imports/logo_bixiga_fundo_transparente.png";
 import {
+  type SiteData,
+  type SectionColor,
+  type LancheItem,
+  type SimpleItem,
+  type CervejaItem,
+  loadMenuData,
+  saveMenuData,
+  resetMenuData,
+  syncMenuJsonFile,
+  downloadMenuJson,
+} from "@/lib/menuData";
+import {
   Instagram, Phone, MapPin, Menu, X, Download, Leaf,
   Utensils, Tag, Flame, Star, Droplets, Beer,
   Pencil, Trash2, Copy, Save, LogOut, RotateCcw, Upload, Plus, Lock, CheckCircle,
@@ -21,123 +33,7 @@ import {
 const ADMIN_USER = "admin";
 const ADMIN_PASS = "bixiga123";
 
-// ============================================================
-// TIPOS
-// ============================================================
-type SectionColor = "red" | "orange" | "green" | "yellow";
-type LancheItem  = { name: string; description: string; preco: string; combo: string };
-type SimpleItem  = { name: string; description: string; preco: string };
-type CervejaItem = { name: string; long: string; seiscentos: string };
-type CategoryMeta = { title: string; subtitle: string; color: SectionColor };
-
-interface SiteData {
-  hero: { tagline: string; btnPrimary: string; btnSecondary: string; footerCta: string };
-  contact: { instagram: string; telefone: string; endereco: string };
-  categories: Record<string, CategoryMeta>;
-  lanches: LancheItem[];
-  veganos: LancheItem[];
-  adicionais: SimpleItem[];
-  porcoes: SimpleItem[];
-  sobremesas: SimpleItem[];
-  bebidas: SimpleItem[];
-  cervejas: CervejaItem[];
-}
-
-// ============================================================
-// DADOS ORIGINAIS — edite nomes, descrições e preços aqui
-// ============================================================
-const DEFAULT_DATA: SiteData = {
-  hero: {
-    tagline: "Sabor de rua, brilho de neon e hambúrguer de verdade.",
-    btnPrimary: "Ver cardápio",
-    btnSecondary: "Baixar cardápio em PDF",
-    footerCta: "Peça agora seu lanche no Bixiga",
-  },
-  contact: {
-    instagram: "@hambdobixiga",
-    telefone: "11 91216-0250",
-    endereco: "Rua Francisca Miquelina, 79",
-  },
-  categories: {
-    lanches:   { title: "Lanches",        subtitle: "Carnes artesanais, frango e cachorro-quente feitos com ingredientes selecionados", color: "red"    },
-    veganos:   { title: "Opções Veganas", subtitle: "Proteínas 100% vegetais, pão e maionese veganos — sem abrir mão do sabor",        color: "green"  },
-    adicionais:{ title: "Adicionais",     subtitle: "",                                                                                 color: "orange" },
-    porcoes:   { title: "Porções",        subtitle: "Para compartilhar ou matar aquela fome extra",                                    color: "yellow" },
-    sobremesas:{ title: "Sobremesa",      subtitle: "",                                                                                 color: "orange" },
-    bebidas:   { title: "Bebidas",        subtitle: "Refrescantes para acompanhar seu lanche",                                         color: "red"    },
-    cervejas:  { title: "Cervejas",       subtitle: "Long neck e 600ml — para brindar com estilo",                                     color: "yellow" },
-  },
-  lanches: [
-    { name: "Pça da Bandeira — Março",        description: "Hambúrguer de linguiça toscana 110g, pão brioche, maionese da casa, queijo mussarela e vinagrete.",                          preco: "R$ 27,90", combo: "R$ 39,90" },
-    { name: "Bixiga — X Duplo",               description: "2 carnes 110g, pão com gergelim, maionese da casa, queijo prato, alface, tomate e cebola roxa.",                            preco: "R$ 43,00", combo: "R$ 55,00" },
-    { name: "Bela Vista — X Bacovo",          description: "Carne 110g, pão australiano, maionese da casa, queijo prato, bacon, ovo frito, alface e tomate.",                           preco: "R$ 32,90", combo: "R$ 45,90" },
-    { name: "Genebra — X Salada",             description: "Carne 110g, pão brioche, maionese da casa, queijo cheddar cremoso, picles, alface, tomate e cebola roxa.",                  preco: "R$ 30,50", combo: "R$ 42,50" },
-    { name: "Francisca Miquelina — X Bacon",  description: "Carne 110g, pão brioche, maionese da casa, queijo prato, bacon, alface e tomate.",                                          preco: "R$ 31,50", combo: "R$ 43,50" },
-    { name: "Rua Japurá — Cebola ao Shoyo",   description: "Carne 110g, pão australiano, maionese da casa, queijo cheddar, bacon e cebola ao molho shoyo.",                             preco: "R$ 36,99", combo: "R$ 47,90" },
-    { name: "Humaítá — Chicken Salada",       description: "Frango 110g, pão brioche, maionese da casa, queijo prato, alface, tomate, picles e cebola roxa.",                           preco: "R$ 29,90", combo: "R$ 41,90" },
-    { name: "Dog Itororó — X Bacon Salada",   description: "2 salsichas, pão australiano, maionese da casa, batata palha, cheddar cremoso, bacon, alface e tomate.",                    preco: "R$ 25,90", combo: "R$ 37,90" },
-  ],
-  veganos: [
-    { name: "Av. 9 de Julho — Jaca Salada",      description: "Hambúrguer de jaca 100g, pão vegano, maionese vegana, alface, tomate, cebola roxa e picles.",           preco: "R$ 31,99", combo: "R$ 43,90" },
-    { name: "Rua Sto Antônio — Grão de Bico",    description: "Hambúrguer de grão-de-bico 100g, pão vegano, maionese vegana, alface, tomate e molho rosé.",            preco: "R$ 30,99", combo: "R$ 42,99" },
-    { name: "Teatro Oficina — Taioba Empanada",  description: "Taioba empanada 110g, pão vegano, maionese vegana, alface e tomate.",                                    preco: "R$ 34,50", combo: "R$ 46,99" },
-  ],
-  adicionais: [
-    { name: "Carne / Frango / Vegana", description: "", preco: "R$ 7,00"  },
-    { name: "Maionese alho / vegana",  description: "", preco: "R$ 3,00"  },
-    { name: "Queijo / Ovo / Bacon",    description: "", preco: "R$ 3,50"  },
-  ],
-  porcoes: [
-    { name: "Batata frita 200g",                    description: "",                                   preco: "R$ 12,99" },
-    { name: "Batata frita 200g + cheddar e bacon",  description: "",                                   preco: "R$ 17,99" },
-    { name: "Mussarela empanada 200g",              description: "",                                   preco: "R$ 22,99" },
-    { name: "Mini salgados fritos 12 un.",          description: "coxinha de frango / bolinho de queijo", preco: "R$ 17,50" },
-  ],
-  sobremesas: [
-    { name: "Sorvete cremoso 3 bolas", description: "Sabores: Morango, creme ou chocolate", preco: "R$ 10,50" },
-  ],
-  bebidas: [
-    { name: "Água com / sem gás",  description: "", preco: "R$ 5,00" },
-    { name: "Refrigerante 350ml",  description: "", preco: "R$ 8,00" },
-    { name: "KS 290ml",            description: "", preco: "R$ 6,00" },
-    { name: "Suco Del Valle",      description: "", preco: "R$ 7,00" },
-  ],
-  cervejas: [
-    { name: "Original",  long: "R$ 9,90",  seiscentos: "R$ 17,00" },
-    { name: "Heineken",  long: "R$ 12,50", seiscentos: "R$ 20,50" },
-  ],
-};
-
-// ============================================================
-// LOCALSTORAGE — persistência de dados
-// ============================================================
-const STORAGE_KEY = "bixiga-menu-v1";
-
-/** Salva o cardápio no localStorage do navegador. */
-function saveMenuData(data: SiteData) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-}
-
-/** Carrega o cardápio salvo, ou retorna os dados originais. */
-function loadMenuData(): SiteData {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw) as SiteData;
-  } catch {}
-  return DEFAULT_DATA;
-}
-
-/** Remove o cardápio salvo e restaura os dados originais. */
-function resetMenuData() {
-  localStorage.removeItem(STORAGE_KEY);
-}
-
-/**
- * renderMenu() — em React, a re-renderização é automática via atualização de estado.
- * Esta função existe como ponto de referência conceitual; não precisa ser chamada manualmente.
- */
-function renderMenu() { /* React re-renders automatically on state change */ }
-void renderMenu;
+// Dados editáveis: public/cardapio.json (fonte) + localStorage (cache) + API em dev
 
 // ============================================================
 // CONTEXT DE EDIÇÃO
@@ -155,8 +51,15 @@ interface EditCtxType {
   duplicateItem:  (cat: string, idx: number) => void;
 }
 
+const EMPTY_DATA: SiteData = {
+  hero: { tagline: "", btnPrimary: "", btnSecondary: "", footerCta: "" },
+  contact: { instagram: "", telefone: "", endereco: "" },
+  categories: {},
+  lanches: [], veganos: [], adicionais: [], porcoes: [], sobremesas: [], bebidas: [], cervejas: [],
+};
+
 const EditCtx = createContext<EditCtxType>({
-  editMode: false, siteData: DEFAULT_DATA,
+  editMode: false, siteData: EMPTY_DATA,
   showToast: () => {}, updateHero: () => {}, updateContact: () => {},
   updateCategory: () => {}, updateItem: () => {}, addItem: () => {},
   removeItem: () => {}, duplicateItem: () => {},
@@ -921,17 +824,32 @@ function Footer() {
 // APP
 // ============================================================
 export default function App() {
-  const [siteData,  setSiteData]  = useState<SiteData>(loadMenuData);
+  const [siteData,  setSiteData]  = useState<SiteData | null>(null);
+  const [loading,   setLoading]   = useState(true);
   const [editMode,  setEditMode]  = useState(false);
   const [showLogin, setShowLogin] = useState(false);
   const [toastMsg,  setToastMsg]  = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const editModeRef = useRef(false);
+  editModeRef.current = editMode;
 
   const showToast = (msg: string) => { setToastMsg(msg); setTimeout(() => setToastMsg(null), 2400); };
 
-  /** Atualiza siteData e salva automaticamente no localStorage. */
+  useEffect(() => {
+    loadMenuData()
+      .then(data => setSiteData(data))
+      .catch(() => showToast("Erro ao carregar cardápio."))
+      .finally(() => setLoading(false));
+  }, []);
+
+  /** Atualiza estado; no modo edição persiste no JSON (localStorage + arquivo em dev). */
   const update = (updater: (prev: SiteData) => SiteData) => {
-    setSiteData(prev => { const next = updater(prev); saveMenuData(next); return next; });
+    setSiteData(prev => {
+      if (!prev) return prev;
+      const next = updater(prev);
+      saveMenuData(next, { syncJson: editModeRef.current });
+      return next;
+    });
   };
 
   const updateHero     = (f: string, v: string) => update(p => ({ ...p, hero:    { ...p.hero,    [f]: v } }));
@@ -956,27 +874,51 @@ export default function App() {
     if (u === ADMIN_USER && pw === ADMIN_PASS) { setShowLogin(false); setEditMode(true); showToast("Modo edição ativado."); }
     else showToast("Usuário ou senha incorretos.");
   };
-  const handleSave    = () => { saveMenuData(siteData); showToast("Alterações salvas com sucesso."); };
-  const handleRestore = () => {
-    if (confirm("Tem certeza que deseja restaurar o cardápio original? As alterações serão perdidas.")) {
-      resetMenuData(); setSiteData(DEFAULT_DATA); setEditMode(false); showToast("Cardápio restaurado.");
+  const handleSave = () => {
+    if (!siteData) return;
+    saveMenuData(siteData);
+    syncMenuJsonFile(siteData);
+    showToast("Alterações salvas no JSON.");
+  };
+  const handleRestore = async () => {
+    if (!confirm("Tem certeza que deseja restaurar o cardápio original? As alterações serão perdidas.")) return;
+    try {
+      const data = await resetMenuData();
+      setSiteData(data);
+      setEditMode(false);
+      showToast("Cardápio restaurado do JSON original.");
+    } catch {
+      showToast("Erro ao restaurar cardápio.");
     }
   };
   const handleExport = () => {
-    const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: "application/json" });
-    const url  = URL.createObjectURL(blob);
-    const a    = Object.assign(document.createElement("a"), { href: url, download: "cardapio-bixiga.json" });
-    a.click(); URL.revokeObjectURL(url); showToast("JSON exportado.");
+    if (!siteData) return;
+    downloadMenuJson(siteData);
+    showToast("JSON exportado.");
   };
   const handleImportFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]; if (!file) return;
     const reader = new FileReader();
     reader.onload = ev => {
-      try { const data = JSON.parse(ev.target?.result as string) as SiteData; setSiteData(data); saveMenuData(data); showToast("Cardápio importado com sucesso."); }
-      catch { showToast("Erro ao importar. Verifique o arquivo JSON."); }
+      try {
+        const data = JSON.parse(ev.target?.result as string) as SiteData;
+        setSiteData(data);
+        saveMenuData(data);
+        showToast("Cardápio importado com sucesso.");
+      } catch {
+        showToast("Erro ao importar. Verifique o arquivo JSON.");
+      }
     };
     reader.readAsText(file); e.target.value = "";
   };
+
+  if (loading || !siteData) {
+    return (
+      <div style={{ background: "#050505", minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", color: "#FFF3CF", fontFamily: "'Barlow',sans-serif" }}>
+        {loading ? "Carregando cardápio…" : "Não foi possível carregar o cardápio."}
+      </div>
+    );
+  }
 
   const ctxVal: EditCtxType = { editMode, siteData, showToast, updateHero, updateContact, updateCategory, updateItem, addItem, removeItem, duplicateItem };
   const handlePrint = () => window.print();

@@ -1,0 +1,152 @@
+{
+  "hero": {
+    "tagline": "Sabor de rua, brilho de neon e hambúrguer de verdade.",
+    "btnPrimary": "Ver cardápio",
+    "btnSecondary": "Baixar cardápio em PDF",
+    "footerCta": "Peça agora seu lanche no Bixiga"
+  },
+  "contact": {
+    "instagram": "@hambdobixiga",
+    "telefone": "11 91216-0250",
+    "endereco": "Rua Francisca Miquelina, 79"
+  },
+  "categories": {
+    "lanches": {
+      "title": "Lanches",
+      "subtitle": "Carnes artesanais, frango e cachorro-quente feitos com ingredientes selecionados",
+      "color": "red"
+    },
+    "veganos": {
+      "title": "Opções Veganas",
+      "subtitle": "Proteínas 100% vegetais, pão e maionese veganos — sem abrir mão do sabor",
+      "color": "green"
+    },
+    "adicionais": {
+      "title": "Adicionais",
+      "subtitle": "",
+      "color": "orange"
+    },
+    "porcoes": {
+      "title": "Porções",
+      "subtitle": "Para compartilhar ou matar aquela fome extra",
+      "color": "yellow"
+    },
+    "sobremesas": {
+      "title": "Sobremesa",
+      "subtitle": "",
+      "color": "orange"
+    },
+    "bebidas": {
+      "title": "Bebidas",
+      "subtitle": "Refrescantes para acompanhar seu lanche",
+      "color": "red"
+    },
+    "cervejas": {
+      "title": "Cervejas",
+      "subtitle": "Long neck e 600ml — para brindar com estilo",
+      "color": "yellow"
+    }
+  },
+  "lanches": [
+    {
+      "name": "Pça da Bandeira — Março",
+      "description": "Hambúrguer de linguiça toscana 110g, pão brioche, maionese da casa, queijo mussarela e vinagrete.",
+      "preco": "R$ 27,90",
+      "combo": "R$ 39,90"
+    },
+    {
+      "name": "Bixiga — X Duplo",
+      "description": "2 carnes 110g, pão com gergelim, maionese da casa, queijo prato, alface, tomate e cebola roxa.",
+      "preco": "R$ 43,00",
+      "combo": "R$ 55,00"
+    },
+    {
+      "name": "Bela Vista — X Bacovo",
+      "description": "Carne 110g, pão australiano, maionese da casa, queijo prato, bacon, ovo frito, alface e tomate.",
+      "preco": "R$ 32,90",
+      "combo": "R$ 45,90"
+    },
+    {
+      "name": "Genebra — X Salada",
+      "description": "Carne 110g, pão brioche, maionese da casa, queijo cheddar cremoso, picles, alface, tomate e cebola roxa.",
+      "preco": "R$ 30,50",
+      "combo": "R$ 42,50"
+    },
+    {
+      "name": "Francisca Miquelina — X Bacon",
+      "description": "Carne 110g, pão brioche, maionese da casa, queijo prato, bacon, alface e tomate.",
+      "preco": "R$ 31,50",
+      "combo": "R$ 43,50"
+    },
+    {
+      "name": "Rua Japurá — Cebola ao Shoyo",
+      "description": "Carne 110g, pão australiano, maionese da casa, queijo cheddar, bacon e cebola ao molho shoyo.",
+      "preco": "R$ 36,99",
+      "combo": "R$ 47,90"
+    },
+    {
+      "name": "Humaítá — Chicken Salada",
+      "description": "Frango 110g, pão brioche, maionese da casa, queijo prato, alface, tomate, picles e cebola roxa.",
+      "preco": "R$ 29,90",
+      "combo": "R$ 41,90"
+    },
+    {
+      "name": "Dog Itororó — X Bacon Salada",
+      "description": "2 salsichas, pão australiano, maionese da casa, batata palha, cheddar cremoso, bacon, alface e tomate.",
+      "preco": "R$ 25,90",
+      "combo": "R$ 37,90"
+    }
+  ],
+  "veganos": [
+    {
+      "name": "Av. 9 de Julho — Jaca Salada",
+      "description": "Hambúrguer de jaca 100g, pão vegano, maionese vegana, alface, tomate, cebola roxa e picles.",
+      "preco": "R$ 31,99",
+      "combo": "R$ 43,90"
+    },
+    {
+      "name": "Rua Sto Antônio — Grão de Bico",
+      "description": "Hambúrguer de grão-de-bico 100g, pão vegano, maionese vegana, alface, tomate e molho rosé.",
+      "preco": "R$ 30,99",
+      "combo": "R$ 42,99"
+    },
+    {
+      "name": "Teatro Oficina — Taioba Empanada",
+      "description": "Taioba empanada 110g, pão vegano, maionese vegana, alface e tomate.",
+      "preco": "R$ 34,50",
+      "combo": "R$ 46,99"
+    }
+  ],
+  "adicionais": [
+    { "name": "Carne / Frango / Vegana", "description": "", "preco": "R$ 7,00" },
+    { "name": "Maionese alho / vegana", "description": "", "preco": "R$ 3,00" },
+    { "name": "Queijo / Ovo / Bacon", "description": "", "preco": "R$ 3,50" }
+  ],
+  "porcoes": [
+    { "name": "Batata frita 200g", "description": "", "preco": "R$ 12,99" },
+    { "name": "Batata frita 200g + cheddar e bacon", "description": "", "preco": "R$ 17,99" },
+    { "name": "Mussarela empanada 200g", "description": "", "preco": "R$ 22,99" },
+    {
+      "name": "Mini salgados fritos 12 un.",
+      "description": "coxinha de frango / bolinho de queijo",
+      "preco": "R$ 17,50"
+    }
+  ],
+  "sobremesas": [
+    {
+      "name": "Sorvete cremoso 3 bolas",
+      "description": "Sabores: Morango, creme ou chocolate",
+      "preco": "R$ 10,50"
+    }
+  ],
+  "bebidas": [
+    { "name": "Água com / sem gás", "description": "", "preco": "R$ 5,00" },
+    { "name": "Refrigerante 350ml", "description": "", "preco": "R$ 8,00" },
+    { "name": "KS 290ml", "description": "", "preco": "R$ 6,00" },
+    { "name": "Suco Del Valle", "description": "", "preco": "R$ 7,00" }
+  ],
+  "cervejas": [
+    { "name": "Original", "long": "R$ 9,90", "seiscentos": "R$ 17,00" },
+    { "name": "Heineken", "long": "R$ 12,50", "seiscentos": "R$ 20,50" }
+  ]
+}
