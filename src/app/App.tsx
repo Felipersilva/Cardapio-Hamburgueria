@@ -37,7 +37,7 @@ const DELIVERY_LOGOS = [
   { file: "ifood.svg", label: "iFood" },
   { file: "keeta.svg", label: "Keeta" },
   { file: "99food.svg", label: "99 Food" },
-  { file: "happy.svg", label: "Happy" },
+  { file: "Rappi.svg", label: "Rappi" },
 ] as const;
 
 interface EditCtxType {
